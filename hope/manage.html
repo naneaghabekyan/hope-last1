@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manage monthly donation · Hope</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Caveat:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="manage" data-private="true">
+  <header id="site-header"></header>
+  <main>
+    <div class="deco blob-tl"></div>
+    <div class="wrap dash">
+      <aside class="side" id="sidebar"></aside>
+      <section class="main-panel">
+        <a href="monthly.html" class="link" style="font-size:13px"><i data-icon="back" style="width:16px;height:16px"></i> Back to monthly donations</a>
+        <h1 style="margin-top:10px">Manage monthly donation</h1>
+        <p>Here you can update your donation details for this program.</p>
+        <div class="manage-box">
+          <div class="row-between"><h3 id="m-title" style="font-size:20px"></h3><span class="status">● Active</span></div>
+          <div class="row-between" style="font-size:14px;margin-bottom:20px"><span id="m-line"></span><span id="m-next"></span></div>
+          <div class="mrow"><div><b>Monthly amount</b><small>Choose a new monthly amount.</small></div>
+            <div><div class="field prefix"><input id="m-amount" type="number" min="1" placeholder="10"></div>
+              <div class="pills amounts" id="m-amounts" style="margin-top:16px"><button class="pill" data-value="10">$10</button><button class="pill" data-value="25">$25</button><button class="pill" data-value="50">$50</button><button class="pill" data-value="other">Other</button></div></div></div>
+          <div class="mrow"><div><b>Payment method</b><small>This card is used for your monthly donations.</small></div>
+            <div class="card-line"><span class="visa">VISA</span><span style="flex:1"><b style="font-size:15px">Visa •••• 4242</b><small>Expires 12/28</small></span><button class="btn btn-out btn-sm">Change card</button></div></div>
+        </div>
+        <div class="danger-box">
+          <div><h3>Cancel monthly donation</h3><p>You can stop your monthly donations at any time. Your payments will not be processed after cancellation.</p></div>
+          <button class="btn btn-danger btn-sm" id="m-cancel">Cancel monthly donation</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div id="site-cta"></div>
+  <footer id="site-footer"></footer>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Complete your donation · Hope</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Caveat:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="payment" data-cta="none">
+  <header id="site-header"></header>
+  <main>
+    <div class="deco blob-tl"></div>
+    <div class="wrap form-layout pay-layout">
+      <div class="form-card" id="pay-card">
+        <p class="eyebrow">Together for lasting change</p>
+        <h1>Complete your donation</h1>
+        <p class="lead">Your support creates meaningful change.</p>
+        <form id="pay-form">
+          <div class="step"><span>1</span> Payment details</div>
+          <div class="indent">
+            <label for="card" style="margin-top:0">Card number</label>
+            <div class="field right"><input id="card" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000" data-digits="16" required><i data-icon="card"></i></div>
+            <div class="two" style="gap:26px">
+              <div><label for="expiry">Expiry date</label><div class="field right"><input id="expiry" inputmode="numeric" autocomplete="cc-exp" placeholder="MM / YY" data-digits="4" required><i data-icon="calendar"></i></div></div>
+              <div><label for="cvv">CVV / CVC</label><div class="field right"><input id="cvv" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="123" data-digits="3" required><i data-icon="eye"></i></div></div>
+            </div>
+            <button class="btn btn-block btn-pay"><span id="pay-label">Donate</span> <i data-icon="arrow"></i></button>
+            <div class="logos"><b style="color:#1a56a0">VISA</b><span style="display:flex"><i style="width:34px;height:34px;border-radius:50%;background:#eb001b"></i><i style="width:34px;height:34px;border-radius:50%;background:#f79e1b;margin-left:-12px"></i></span><b style="color:#1a56a0">ArCa</b></div>
+            <p style="text-align:center;font-size:16px"><i data-icon="shield"></i> Your payment details are protected and transmitted securely.</p>
+          </div>
+        </form>
+      </div>
+      <aside>
+        <div class="summary">
+          <h3>Donation summary</h3>
+          <p>Program <b id="s-program"></b></p><p>Frequency <b id="s-freq"></b></p><p>Amount <b id="s-amount" style="color:var(--blue);font-size:18px"></b></p><hr>
+          <p style="justify-content:flex-start;gap:10px"><i data-icon="heart"></i> Thank you. Your support creates meaningful change.</p>
+        </div>
+        <div class="secure"><b>Secure donation</b>Your payment details are protected and transmitted securely.</div>
+        <div class="polaroids">
+          <img src="images/about-family.jpg" alt="" style="left:10px;top:20px;transform:rotate(-6deg)">
+          <img src="images/health.jpg" alt="" style="left:190px;top:0;transform:rotate(5deg)">
+          <img src="images/about-boy.jpg" alt="" style="left:30px;top:170px;transform:rotate(4deg)">
+          <img src="images/food.jpg" alt="" style="left:200px;top:160px;transform:rotate(-4deg)">
+        </div>
+      </aside>
+    </div>
+  </main>
+  <div id="site-cta"></div>
+  <footer id="site-footer"></footer>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home · Hope</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Caveat:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+  <header id="site-header"></header>
+  <main>
+    <!-- The outline of the hero photo (traced from the design). clip-path uses it to cut the photo into this organic shape -->
+    <svg class="sr" aria-hidden="true"><clipPath id="heroShape" clipPathUnits="objectBoundingBox"><polygon points="0.155,0.045 0.124,0.076 0.107,0.100 0.068,0.183 0.029,0.319 0.010,0.403 0.001,0.466 0.002,0.540 0.021,0.640 0.027,0.690 0.033,0.865 0.041,0.902 0.059,0.940 0.090,0.971 0.132,0.991 0.190,0.999 0.307,0.999 0.443,0.987 0.538,0.998 0.609,0.995 0.653,0.986 0.700,0.970 0.752,0.939 0.772,0.915 0.788,0.882 0.825,0.748 0.845,0.694 0.885,0.626 0.947,0.554 0.965,0.527 0.982,0.487 0.998,0.414 0.998,0.366 0.983,0.312 0.959,0.264 0.866,0.105 0.854,0.089 0.834,0.073 0.795,0.059 0.599,0.038 0.355,0.001 0.281,0.000 0.239,0.006 0.192,0.022"/></clipPath></svg>
+
+    <section class="wrap hero">
+      <div class="hero-text">
+        <p class="small">For our people.</p>
+        <h1>For Armenia.<span>For our communities.</span></h1>
+        <p class="lead">Hope grows where people care.</p>
+        <a class="btn" href="donate.html">Make a donation <i data-icon="arrow"></i></a>
+      </div>
+      <div class="hero-photo"><img src="images/hero.jpg" alt="A smiling girl lying on the grass"></div>
+    </section>
+
+    <section class="wrap areas" id="areas">
+      <div class="row-between">
+        <h2>Areas of impact</h2>
+        <a class="link" href="programs.html">View all programs <i data-icon="arrow"></i></a>
+      </div>
+      <div class="tabs">
+        <button class="chip on" data-value="education"><i data-icon="book"></i> Education</button>
+        <button class="chip" data-value="healthcare"><i data-icon="heart"></i> Healthcare</button>
+        <button class="chip" data-value="families"><i data-icon="users"></i> Support for Families</button>
+        <button class="chip" data-value="community"><i data-icon="leaf"></i> Community Development</button>
+        <button class="chip" data-value="emergency"><i data-icon="kit"></i> Emergency Relief</button>
+      </div>
+      <div class="slider-box">
+        <button class="arrow prev" id="prev" aria-label="Previous programs"><i data-icon="back"></i></button>
+        <div class="slider" id="slider"></div>
+        <button class="arrow next" id="next" aria-label="Next programs"><i data-icon="arrow"></i></button>
+        <div class="dots" id="dots"></div>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="wrap">
+        <h2>Creating real change<br>together</h2>
+        <div class="grid4">
+          <div class="stat"><span class="icon-box"><i data-icon="user"></i></span><b>5,000+</b><span>Children supported</span></div>
+          <div class="stat"><span class="icon-box"><i data-icon="heart"></i></span><b>120+</b><span>Completed projects</span></div>
+          <div class="stat"><span class="icon-box"><i data-icon="users"></i></span><b>2,000+</b><span>Volunteers</span></div>
+          <div class="stat"><span class="icon-box"><i data-icon="pin"></i></span><b>25+</b><span>Communities reached</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="banner">
+        <span class="icon-box" style="width:56px;height:56px"><i data-icon="check"></i></span>
+        <div><h3>See the change we have made together</h3><p>Explore the projects your kindness has helped bring to life.</p></div>
+        <a class="btn btn-out" href="programs.html?status=completed">View completed projects <i data-icon="arrow"></i></a>
+      </div>
+      <div class="row-between voices-head"><h2>Voices of Hope</h2>
+        <div style="display:flex;gap:12px"><span class="arrow small"><i data-icon="back"></i></span><span class="arrow small"><i data-icon="arrow"></i></span></div></div>
+      <div class="quotes">
+        <blockquote class="quote"><span class="avatar">AS</span><div><p>“Volunteering with Hope has been one of the most meaningful experiences in my life. I’ve met inspiring people and seen how real change happens.”</p><b>Ani S.</b><small>Volunteer</small></div></blockquote>
+        <blockquote class="quote"><span class="avatar">KM</span><div><p>“It gives me great joy to support an organization that truly makes a difference in people’s lives. Hope brings transparency and real impact.”</p><b>Karen M.</b><small>Donor</small></div></blockquote>
+      </div>
+    </section>
+
+    <section class="wrap faq">
+      <div class="faq-layout">
+        <div>
+          <h2>You might be wondering</h2>
+          <details class="q"><summary>How can I make a donation?</summary><p>Press “Donate”, choose a program and an amount, and pay securely by card. You can give once or every month.</p></details>
+          <details class="q"><summary>Are your programs free for beneficiaries?</summary><p>Yes. Every program is free for the people it supports.</p></details>
+          <details class="q"><summary>Can I volunteer with Hope?</summary><p>Yes! Open the Volunteering page and tell us how you would like to help.</p></details>
+          <details class="q"><summary>Can I visit the communities you work with?</summary><p>Yes. Contact us and we will arrange a visit together with our local team.</p></details>
+          <details class="q"><summary>How will my donation be used?</summary><p>Your gift goes to the program you choose. You can follow its progress on the program page.</p></details>
+          <div class="help"><i data-icon="chat" style="width:30px;height:30px;color:var(--blue)"></i><div><h3>Still have questions?</h3><p>Feel free to contact us — we are happy to help.</p></div><a class="btn btn-sm" href="contact.html">Contact us <i data-icon="arrow"></i></a></div>
+        </div>
+        <div class="faq-photo"><img src="images/faq.jpg" alt="A little girl in a yellow dress picking flowers"><i data-icon="heart"></i></div>
+      </div>
+    </section>
+  </main>
+  <div id="site-cta"></div>
+  <footer id="site-footer"></footer>
+  <script src="script.js"></script>
+</body>
+</html>

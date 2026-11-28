@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All programs · Hope</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Caveat:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="programs" data-cta="none">
+  <header id="site-header"></header>
+  <main>
+    <div class="deco" style="left:-170px;top:60px;width:230px;height:300px;border-radius:50%;background:#dcecfc"></div>
+    <div class="deco" style="left:-110px;top:640px;width:150px;height:300px;border-radius:50%;background:#dcecfc"></div>
+    <div class="deco" style="right:-150px;top:30px;width:220px;height:250px;border-radius:50%;background:#fde9b2"></div>
+    <div class="deco" style="right:-140px;top:860px;width:200px;height:260px;border-radius:50%;background:#fdf0cf"></div>
+    <p class="deco script" style="left:1010px;top:30px">Different needs.<br>A brighter tomorrow.</p>
+    <svg class="deco" style="left:1255px;top:100px" width="34" height="30" viewBox="0 0 24 24" fill="none" stroke="#f5b942" stroke-width="1.6"><path d="M12 20s-7-4.500-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.500-7 10-7 10z"/></svg>
+    <svg class="deco" style="left:1185px;top:20px" width="260" height="260" viewBox="0 0 260 260" fill="none" stroke="#f5b942" stroke-width="1.5"><path d="M0 230C60 200 120 120 255 70"/></svg>
+    <section class="wrap" style="width:min(1164px,calc(100% - 48px));z-index:1">
+      <div class="programs-head">
+        <p class="eyebrow">Our programs</p>
+        <h1>All programs</h1>
+        <p>Explore our ongoing programs and find a cause you care about.</p>
+        <div class="chips status-chips" id="status">
+          <button class="chip on" data-value="active">Active</button>
+          <button class="chip" data-value="done">Completed</button>
+        </div>
+      </div>
+      <div class="filters" id="filters">
+        <button class="chip on" data-value="all"><i data-icon="grid"></i> All</button>
+        <button class="chip" data-value="education"><i data-icon="book"></i> Education</button>
+        <button class="chip" data-value="healthcare"><i data-icon="heart"></i> Healthcare</button>
+        <button class="chip" data-value="families"><i data-icon="users"></i> Support for families</button>
+        <button class="chip" data-value="community"><i data-icon="leaf"></i> Community development</button>
+        <button class="chip" data-value="emergency"><i data-icon="kit"></i> Emergency relief</button>
+      </div>
+      <div class="grid3" id="grid"></div>
+      <div style="text-align:center;padding:26px 0 80px"><button class="btn btn-out" id="more">Show more programs</button></div>
+    </section>
+  </main>
+  <div id="site-cta"></div>
+  <footer id="site-footer"></footer>
+  <script src="script.js"></script>
+</body>
+</html>

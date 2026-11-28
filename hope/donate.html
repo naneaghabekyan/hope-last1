@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Make a donation · Hope</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Caveat:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="donate" data-cta="none">
+  <header id="site-header"></header>
+  <main>
+    <div class="deco blob-tl"></div>
+    <div class="wrap form-layout donate-layout">
+      <form class="form-card" id="donate-form">
+        <p class="eyebrow">Together for lasting change</p>
+        <h1 style="font-size:34px;margin-top:4px">Make a donation</h1>
+
+        <div class="step"><span>1</span> Donation frequency</div>
+        <div class="pills indent" id="freq">
+          <button type="button" class="pill on" data-value="Monthly">Monthly</button>
+          <button type="button" class="pill" data-value="One-time">One time</button>
+        </div>
+        <p class="note indent" id="freq-note">*Your donation will be charged every 30 days. You can cancel your monthly donation at any time.</p>
+
+        <div class="step"><span>2</span> Choose a program</div>
+        <div class="indent">
+          <select id="program" aria-label="Program" required></select>
+          <div class="thumbs">
+            <button type="button" class="thumb" data-value="after-school"><img src="images/education.jpg" alt=""><b>Education program</b><small>Support learning and development for children</small></button>
+            <button type="button" class="thumb" data-value="infrastructure"><img src="images/community.jpg" alt=""><b>Community support</b><small>Help families and strengthen communities</small></button>
+            <button type="button" class="thumb" data-value="emergency"><img src="images/emergency.jpg" alt=""><b>Emergency relief</b><small>Urgent assistance for families in need</small></button>
+          </div>
+        </div>
+
+        <div class="step"><span>3</span> Amount <small style="font-weight:600;font-size:14px">&nbsp;(USD)</small></div>
+        <div class="indent">
+          <label for="amount" style="margin-top:0">Donation amount</label>
+          <div class="field prefix"><input type="number" id="amount" min="1" placeholder="100" required></div>
+          <div class="pills amounts" id="amounts" style="margin-top:16px">
+            <button type="button" class="pill" data-value="25">$25</button>
+            <button type="button" class="pill" data-value="50">$50</button>
+            <button type="button" class="pill" data-value="100">$100</button>
+            <button type="button" class="pill" data-value="other">Other</button>
+          </div>
+        </div>
+
+        <div class="step"><span>4</span> Your details</div>
+        <div class="indent">
+          <div class="two" style="grid-template-columns:299px 299px;gap:2px 16px">
+            <div><label for="first" style="margin-top:0">First name *</label><input id="first" placeholder="Enter first name" required></div>
+            <div><label for="last" style="margin-top:0">Last name *</label><input id="last" placeholder="Enter last name" required></div>
+            <div><label for="email">Email *</label><input id="email" type="email" placeholder="example@gmail.com" required></div>
+            <div><label for="phone">Phone</label><input id="phone" type="tel" placeholder="+374 00 000 000"></div>
+          </div>
+          <label class="check"><input type="checkbox"> Keep me updated by email about this program and its progress.</label>
+          <button class="btn btn-block" style="height:52px">Continue</button>
+        </div>
+      </form>
+
+      <aside class="donate-aside">
+        <div class="blob-y" style="left:230px;top:30px;width:200px;height:200px"></div>
+        <div class="blob-y" style="left:160px;top:310px;width:130px;height:200px;background:#fde9b2"></div>
+        <h2>Small contributions create big change</h2>
+        <p>Your support helps us provide education, healthcare, and essential resources to those in need.</p>
+        <div class="feature"><span class="icon-box" style="background:#fff2cf;color:#e0a526"><i data-icon="users"></i></span><div><h3>Support communities</h3><p>Help families build stronger futures.</p></div></div>
+        <div class="feature"><span class="icon-box" style="background:var(--soft)"><i data-icon="sprout"></i></span><div><h3>Create opportunities</h3><p>Give children access to education.</p></div></div>
+        <div class="feature"><span class="icon-box" style="background:#fff2cf;color:#e0a526"><i data-icon="heart"></i></span><div><h3>Bring hope</h3><p>Be part of meaningful and lasting change.</p></div></div>
+        <div class="blob-y" style="left:300px;top:440px;width:180px;height:140px;background:#d6eaff"></div>
+        <svg class="deco" style="left:275px;top:0" width="70" height="60" viewBox="0 0 70 60" fill="none" stroke="#f5b942" stroke-width="2.5" stroke-linecap="round"><path d="M35 50C10 34 6 20 18 12c8-5 14 0 17 6 3-6 9-11 17-6 12 8 8 22-17 38zM35 4v-3M14 8l-3-3M56 8l3-3"/></svg>
+        <svg class="deco" style="left:240px;top:430px" width="140" height="120" viewBox="0 0 140 120" fill="none" stroke="#f5b942" stroke-width="2.5" stroke-linecap="round"><path d="M20 10C100 30 120 60 80 80S10 70 30 100"/></svg>
+        <img class="blob" src="images/about-valley.jpg" alt="">
+      </aside>
+    </div>
+  </main>
+  <div id="site-cta"></div>
+  <footer id="site-footer"></footer>
+  <script src="script.js"></script>
+</body>
+</html>

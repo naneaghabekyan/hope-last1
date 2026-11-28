@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Donation history · Hope</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Caveat:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="history" data-private="true">
+  <header id="site-header"></header>
+  <main>
+    <div class="deco blob-tl"></div>
+    <div class="wrap dash">
+      <aside class="side" id="sidebar"></aside>
+      <section class="main-panel">
+        <div class="row-between">
+          <div><h1>Donation history</h1><p>Here you can see all of your donations.</p></div>
+          <select id="sort" style="width:182px;background-color:var(--field)" aria-label="Sort donations"><option value="new">Newest first</option><option value="old">Oldest first</option></select>
+        </div>
+        <div class="table">
+          <div class="trow head"><span>Date</span><span>Program</span><span>Type</span><span>Amount</span><span></span><span></span></div>
+          <div id="rows"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <div id="site-cta"></div>
+  <footer id="site-footer"></footer>
+  <script src="script.js"></script>
+</body>
+</html>

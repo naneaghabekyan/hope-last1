@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings · Hope</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Caveat:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="settings" data-private="true">
+  <header id="site-header"></header>
+  <main>
+    <div class="deco blob-tl"></div>
+    <div class="wrap dash">
+      <aside class="side" id="sidebar"></aside>
+      <form class="main-panel" id="settings-form">
+        <span class="avatar avatar-big">AM<em><i data-icon="camera"></i></em></span>
+        <div class="sect"><h2>Personal information</h2>
+          <p>Used for donation acknowledgments, tax receipts, and personalized communication.</p>
+          <div class="two"><div><label for="fn">First name</label><input id="fn" value="Anna" required></div>
+            <div><label for="ln">Last name</label><input id="ln" value="Manukyan" required></div>
+            <div><label for="job">Employment status <span class="opt">(optional)</span></label><select id="job"><option></option><option>Employed</option><option>Self-employed</option><option>Student</option><option>Retired</option></select></div></div></div>
+        <div class="sect"><h2>Contact details</h2>
+          <p>Helps us send donation receipts and updates.</p>
+          <div class="two"><div><label for="em">Email</label><div class="field right"><input id="em" type="email" value="anna@gmail.com" style="background:var(--field)" required><i data-icon="check" style="color:var(--green)"></i></div></div>
+            <div><label for="ph">Phone number <span class="opt">(optional)</span></label><div class="field phone"><span class="pre"><span class="flag"></span><i data-icon="down"></i></span><input id="ph" type="tel" value="+374 91 234 567"><i data-icon="help"></i></div></div>
+            <div><label for="co">Country</label><select id="co"><option>Armenia</option><option>Georgia</option><option>United States</option><option>Other</option></select></div>
+            <div><label for="ci">City <span class="opt">(optional)</span></label><input id="ci"></div></div></div>
+        <div style="text-align:right;margin-top:24px"><button class="btn btn-sm" style="height:46px">Save changes</button></div>
+      </form>
+    </div>
+  </main>
+  <div id="site-cta"></div>
+  <footer id="site-footer"></footer>
+  <script src="script.js"></script>
+</body>
+</html>
