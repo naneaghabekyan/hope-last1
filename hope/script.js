@@ -29,17 +29,23 @@ const programs = [
 ];
 
 const donations = [
-  { date: "2026-10-14", title: "Education for Every Child", img: "education", type: "Monthly", amount: 10 },
-  { date: "2026-09-03", title: "Healthcare for Communities", img: "health", type: "Monthly", amount: 10 },
-  { date: "2026-08-12", title: "Support for Vulnerable Families", img: "food", type: "One-time", amount: 30 },
-  { date: "2026-06-01", title: "Community Development", img: "community", type: "One-time", amount: 15 },
-  { date: "2026-05-15", title: "Digital Skills For Youth", img: "digital", type: "One-time", amount: 5 },
+  { date: "2026-10-14", title: "Education for Every Child", program: "after-school", img: "education", type: "Monthly", amount: 10 },
+  { date: "2026-09-03", title: "Healthcare for Communities", program: "child-health", img: "health", type: "Monthly", amount: 10 },
+  { date: "2026-08-12", title: "Support for Vulnerable Families", program: "food", img: "food", type: "One-time", amount: 30 },
+  { date: "2026-06-01", title: "Community Development", program: "infrastructure", img: "community", type: "One-time", amount: 15 },
+  { date: "2026-05-15", title: "Digital Skills For Youth", program: "digital-skills", img: "digital", type: "One-time", amount: 5 },
 ];
 
-const monthly = [
+// The starting list of monthly donations. The live list is kept in the browser (see getMonthly below)
+const defaultMonthly = [
   { id: "1", title: "Education for Every Child", amount: 10, next: "Nov 15, 2026" },
   { id: "2", title: "Healthcare for Communities", amount: 10, next: "Nov 22, 2026" },
 ];
+const getMonthly = () => {
+  try { const saved = JSON.parse(localStorage.getItem("hopeMonthly")); if (Array.isArray(saved)) return saved; } catch (e) {}
+  return defaultMonthly.map((m) => ({ ...m }));
+};
+const saveMonthly = (list) => localStorage.setItem("hopeMonthly", JSON.stringify(list));
 
 /* ---------- 2. HELPERS ---------- */
 const $ = (selector, root = document) => root.querySelector(selector);          // find one element
@@ -130,7 +136,7 @@ const initials = demoUser.name.split(" ").map((w) => w[0]).join("");
 
 function renderHeader() {
   const here = (location.pathname.split("/").pop() || "index.html") + location.search;
-  const links = [["about.html", "About Us"], ["programs.html", "Programs"], ["contact.html?topic=Volunteering", "Volunteering"], ["contact.html", "Contact Us"]];
+  const links = [["about.html", "About Us"], ["programs.html", "Programs"], [null, "Volunteering"], ["contact.html", "Contact Us"]] // null = no page yet;
   const account = user
     ? `<details class="account"><summary aria-label="Account menu"><span class="avatar">${icon("user")}</span>${icon("down")}</summary>
          <div><a href="history.html">Donation history</a><a href="settings.html">Settings</a><button id="signout">Sign out</button></div></details>`
@@ -141,7 +147,7 @@ function renderHeader() {
     <a class="logo" href="index.html">HOPE</a>
     <button class="menu-btn" aria-label="Open menu">☰</button>
     <nav class="nav">
-      ${links.map(([href, text]) => `<a href="${href}" class="${href === here ? "current" : ""}">${text}</a>`).join("")}
+      ${links.map(([href, text]) => (href ? `<a href="${href}" class="${href === here ? "current" : ""}">${text}</a>` : `<a>${text}</a>`)).join("")}
       ${user ? "" : account}
       <a class="btn btn-yellow" href="donate.html">Donate</a>
       <span class="lang">${icon("globe")} En</span>
@@ -149,7 +155,7 @@ function renderHeader() {
     </nav></div>`;
 
   $(".menu-btn").onclick = () => $(".nav").classList.toggle("open");
-  if ($("#signin")) $("#signin").onclick = (e) => { e.preventDefault(); localStorage.setItem("hopeUser", JSON.stringify(demoUser)); location.href = "history.html"; };
+  if ($("#signin")) $("#signin").onclick = (e) => { e.preventDefault(); localStorage.setItem("hopeUser", JSON.stringify(demoUser)); localStorage.removeItem("hopeMonthly"); location.href = "history.html"; };
   if ($("#signout")) $("#signout").onclick = () => { localStorage.removeItem("hopeUser"); location.href = "index.html"; };
 }
 
@@ -157,10 +163,10 @@ function renderSidebar() {
   const box = $("#sidebar");
   if (!box) return;
   const active = { history: "history", monthly: "monthly", manage: "monthly", settings: "settings" }[document.body.dataset.page];
-  const item = (id, href, ico, text) => `<a href="${href}" class="${id === active ? "current" : ""}">${icon(ico)} ${text}</a>`;
+  const item = (id, href, ico, text) => `<a ${href ? `href="${href}"` : ""} class="${id === active ? "current" : ""}">${icon(ico)} ${text}</a>`;
   box.innerHTML = `<div class="who"><span class="avatar">${active === "settings" ? initials : icon("user")}</span><div><b>${active === "settings" ? "" : demoUser.name}</b>${demoUser.email}</div></div>
     ${item("history", "history.html", "clock", "Donation history")}${item("monthly", "monthly.html", "calendar", "Monthly donations")}
-    ${item("vol", "contact.html?topic=Volunteering", "hand", "My volunteering")}<hr>${item("settings", "settings.html", "settings", "Settings")}`;
+    ${item("vol", null, "hand", "My volunteering")}<hr>${item("settings", "settings.html", "settings", "Settings")}`;
 }
 
 function renderFooter() {
@@ -180,13 +186,13 @@ function renderFooter() {
   footer.innerHTML = light
     ? `<div class="wrap pd"><div class="cols">
         <div><h3>Hope</h3><p>We support people, empower communities, and create opportunities for a better tomorrow.</p></div>
-        <div><h4>Quick Links</h4><nav><a href="about.html">About Us</a><a href="contact.html?topic=Volunteering">Volunteering</a><a href="programs.html">Programs</a><a href="contact.html">Contact Us</a></nav></div>
+        <div><h4>Quick Links</h4><nav><a href="about.html">About Us</a><a>Volunteering</a><a href="programs.html">Programs</a><a href="contact.html">Contact Us</a></nav></div>
         <div><h4>Follow Us</h4>${social}</div>
         <div class="motto">Small acts<br>create big change<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></div></div></div>`
     : `<div class="wrap"><div class="cols">
         <div><h3>Hope</h3><p class="tag-line">People. Communities. Brighter Futures.</p>
           <p>We believe in a more inclusive and empowered Armenia, where every person has the opportunity to grow and thrive.</p>${social}</div>
-        <nav><a href="about.html">About Us</a><a href="programs.html">Programs</a><a href="contact.html?topic=Volunteering">Volunteering</a><a href="contact.html">Contact Us</a></nav>
+        <nav><a href="about.html">About Us</a><a href="programs.html">Programs</a><a>Volunteering</a><a href="contact.html">Contact Us</a></nav>
         <div class="upd"><h3>Get updates</h3><p>Subscribe to our newsletter to receive news about our programs and upcoming opportunities.</p>
           <form class="signup" id="newsletter"><input type="email" placeholder="Your email" aria-label="Your email" required><button aria-label="Subscribe">${icon("arrow")}</button></form></div></div>
       <div class="bottom"><span>© 2026 Hope. All rights reserved.</span><span><a href="#">Privacy Policy</a><a href="#">Terms of Use</a></span></div></div>`;
@@ -206,7 +212,7 @@ function programCard(p, look = "pcard") {
   const link = `program.html?id=${p.id}`;
   const buttons = p.done
     ? `<a class="btn btn-out btn-sm" href="${link}">View details</a>`
-    : `<a class="btn btn-sm" href="donate.html?program=${p.id}">Donate</a><a class="btn btn-out btn-sm" href="contact.html?topic=Volunteering">Volunteer</a>`;
+    : `<a class="btn btn-sm" href="donate.html?program=${p.id}">Donate</a><button type="button" class="btn btn-out btn-sm">Volunteer</button>`;
   const tag = look === "pcard" ? `<span class="tag tag-${p.tagClass || p.cat}">${p.tag}</span>` : "";
   return `<article class="${look}">
     <a href="${link}"><img src="images/${p.img}.jpg" alt="${p.title}"></a>${tag}
@@ -281,8 +287,8 @@ const pages = {
           <div class="row-between" style="align-items:flex-end;margin-top:12px"><span class="big">${money(p.raised)}</span><span class="goal">Goal<b>${money(p.goal)}</b></span></div>
           <div class="progress" style="margin-top:12px"><i style="width:${pct}%"></i></div><p class="goal" style="margin-top:6px"><b>${pct}%</b></p>
           <div class="small-row"><span>${icon("timer")}${p.done ? "Completed" : (p.days || 30) + " days left"}</span><span>${icon("users")}${p.supporters || 40} supporters</span></div>
-          <div class="stack"><a class="btn btn-block" href="donate.html?program=${p.id}">${icon("heart")} Donate Now</a>
-          <a class="btn btn-out btn-block" href="contact.html?topic=Volunteering">${icon("hand")} Become a Volunteer</a></div></div>
+          ${p.done ? "" : `<div class="stack"><a class="btn btn-block" href="donate.html?program=${p.id}">${icon("heart")} Donate Now</a>
+          <button type="button" class="btn btn-out btn-block">${icon("hand")} Become a Volunteer</button></div>`}</div>
         <div class="side-card"><h3>Program Details</h3><div class="dl">
           <div><span class="icon-box">${icon("calendar")}</span><b>Duration</b><span>Sep 2024 – Aug 2025</span></div>
           <div><span class="icon-box">${icon("target")}</span><b>Target Group</b><span>${p.group || "Communities in need"}</span></div>
@@ -307,7 +313,6 @@ const pages = {
 
     chipGroup("#freq .pill", (v) => { state.freq = v; $("#freq-note").hidden = v !== "Monthly"; });
     select.onchange = () => syncProgram(select.value);
-    $$(".thumb").forEach((t) => (t.onclick = () => syncProgram(t.dataset.value)));
     $$("#amounts .pill").forEach((c) => c.addEventListener("click", () => (c.dataset.value === "other" ? (amount.value = "", amount.focus()) : syncAmount(c.dataset.value))));
     amount.oninput = () => syncAmount(amount.value);
 
@@ -348,33 +353,50 @@ const pages = {
       const sorted = [...donations].sort((a, b) => (order === "old" ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date)));
       $("#rows").innerHTML = sorted.map((d) => `<div class="trow"><span>${formatDate(d.date)}</span>
         <span class="thumb-sm"><img src="images/${d.img}.jpg" alt="">${d.title}</span><span>${d.type}</span><b>${d.amount} $</b>
-        <a href="programs.html" class="link" style="font-size:14px">View details ${icon("arrow")}</a><span title="Receipt">${icon("doc")}</span></div>`).join("");
+        <a href="program.html?id=${d.program}" class="link" style="font-size:14px">View details ${icon("arrow")}</a><span title="Receipt">${icon("doc")}</span></div>`).join("");
     };
     $("#sort").onchange = (e) => draw(e.target.value);
     draw("new");
   },
 
   monthly() {
-    $("#count").textContent = `${monthly.length} programs`;
-    $("#list").innerHTML = monthly.map((m) => `<div class="mcard"><h3>${m.title}</h3><span class="status">● Active</span>
-      <small style="margin:0">${m.amount} $ / month</small><span></span>
-      <div><small>Next payment</small><b style="color:var(--navy)">${m.next}</b></div>
-      <a class="btn btn-out btn-sm" href="manage.html?id=${m.id}">Manage ${icon("arrow")}</a></div>`).join("");
+    const list = getMonthly();
+    $("#count").textContent = list.length === 1 ? "1 program" : `${list.length} programs`;
+    $("#list").innerHTML = list.length
+      ? list.map((m) => `<div class="mcard"><h3>${m.title}</h3><span class="status">● Active</span>
+          <small style="margin:0">${m.amount} $ / month</small><span></span>
+          <div><small>Next payment</small><b style="color:var(--navy)">${m.next}</b></div>
+          <a class="btn btn-out btn-sm" href="manage.html?id=${m.id}">Manage ${icon("arrow")}</a></div>`).join("")
+      : `<p style="margin-top:30px">You have no active monthly donations.</p>`;
   },
 
   manage() {
-    const m = monthly.find((x) => x.id === param("id")) || monthly[0];
+    const list = getMonthly();
+    const m = list.find((x) => x.id === param("id"));
+    if (!m) return location.replace("monthly.html"); // this donation was cancelled (or never existed)
     $("#m-title").textContent = m.title;
-    $("#m-line").textContent = `${m.amount} $ / month`;
     $("#m-next").textContent = `Next payment: ${m.next}`;
     const amount = $("#m-amount");
+    const showLine = () => ($("#m-line").textContent = `${m.amount} $ / month`);
     const sync = (value) => { amount.value = value; $$("#m-amounts .pill").forEach((c) => c.classList.toggle("on", c.dataset.value === String(value))); };
+    // save a new monthly amount in the browser
+    const update = (value) => {
+      if (Number(value) < 1) return toast("Enter an amount of at least $1.");
+      m.amount = Number(value);
+      saveMonthly(list);
+      sync(m.amount);
+      showLine();
+      toast("Your monthly amount was updated.");
+    };
+    showLine();
     sync(m.amount);
-    $$("#m-amounts .pill").forEach((c) => c.addEventListener("click", () => (c.dataset.value === "other" ? (amount.value = "", amount.focus()) : sync(c.dataset.value))));
-    amount.onchange = () => toast("Your monthly amount was updated.");
-    $$("#m-amounts .pill").forEach((c) => c.addEventListener("click", () => c.dataset.value !== "other" && toast("Your monthly amount was updated.")));
+    $$("#m-amounts .pill").forEach((c) => c.addEventListener("click", () => (c.dataset.value === "other" ? (amount.value = "", amount.focus()) : update(c.dataset.value))));
+    amount.onchange = () => update(amount.value);
     $("#m-cancel").onclick = () => {
-      if (confirm("Cancel this monthly donation?")) { toast("Monthly donation cancelled."); setTimeout(() => (location.href = "monthly.html"), 1200); }
+      if (!confirm("Cancel this monthly donation?")) return;
+      saveMonthly(list.filter((x) => x.id !== m.id)); // remove it from the saved list
+      toast("Monthly donation cancelled.");
+      setTimeout(() => (location.href = "monthly.html"), 1000);
     };
   },
 
